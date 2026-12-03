@@ -1,0 +1,122 @@
+# Configuração principal da plataforma.
+# Valores com ${VARIAVEL:padrao} podem ser trocados por variáveis de ambiente no servidor.
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  compression:
+    enabled: true
+  error:
+    include-message: never
+
+spring:
+  application:
+    name: degrau
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: true
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jackson:
+    default-property-inclusion: always
+    deserialization:
+      # Jackson 3 recusa null em campos primitivos por padrão; mantém o comportamento antigo (vira 0/false)
+      fail-on-null-for-primitives: false
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USUARIO:}
+    password: ${MAIL_SENHA:}
+    properties:
+      "[mail.smtp.auth]": true
+      "[mail.smtp.starttls.enable]": true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  nome: ${APP_NOME:Degrau}
+  url-base: ${APP_URL:http://localhost:8080}
+  # Código da meta tag do Google Search Console (opcional; o DNS TXT também funciona)
+  verificacao-google: ${GOOGLE_SITE_VERIFICATION:}
+  dados-demo: false
+  jwt:
+    segredo: ${JWT_SEGREDO:troque-este-segredo-de-desenvolvimento-por-um-bem-grande}
+    expiracao-horas: 72
+  admin:
+    email: ${ADMIN_EMAIL:}
+    senha: ${ADMIN_SENHA:}
+  vagas:
+    dias-validade: 30
+  email:
+    remetente: ${MAIL_REMETENTE:nao-responda@degrau.com.br}
+  importador:
+    # Busca diária nas páginas de carreira cadastradas no painel Admin (Greenhouse e Lever)
+    ativo: ${IMPORTADOR_ATIVO:true}
+    # false = as vagas novas vão para a fila de revisão; true = vagas completas entram no ar direto
+    publicar-automatico: ${IMPORTADOR_PUBLICAR_AUTOMATICO:false}
+    # Horário da busca (cron do Spring, fuso de São Paulo)
+    cron: "0 0 6 * * *"
+    # Cadastradas sozinhas quando o importador ainda não tem nenhuma empresa (primeira subida do servidor).
+    # Depois disso, gerencie pelo painel Admin → Importador.
+    fontes-iniciais:
+      - { empresa: QuintoAndar, tipo: GREENHOUSE, identificador: quintoandar }
+      - { empresa: BEES, tipo: GREENHOUSE, identificador: bees }
+      - { empresa: VTEX, tipo: GREENHOUSE, identificador: vtex }
+      - { empresa: Blip, tipo: GREENHOUSE, identificador: blip-global }
+      - { empresa: Arco Educação, tipo: GREENHOUSE, identificador: arcoeducacao }
+      - { empresa: Sertrading, tipo: GREENHOUSE, identificador: sertradingsa }
+      - { empresa: EXAME, tipo: GREENHOUSE, identificador: exame }
+      - { empresa: Insider One, tipo: LEVER, identificador: insiderone }
+      - { empresa: Zippi, tipo: LEVER, identificador: zippi }
+  pagamento:
+    # Sem token = modo simulação (para testar o fluxo sem cobrar ninguém)
+    mercado-pago-token: ${MERCADO_PAGO_ACCESS_TOKEN:}
+    planos:
+      - codigo: DESTAQUE_7
+        nome: Destaque 7 dias
+        dias: 7
+        valor: 19.90
+      - codigo: DESTAQUE_30
+        nome: Destaque 30 dias
+        dias: 30
+        valor: 49.90
+
+---
+# Perfil de desenvolvimento: banco H2 em arquivo, não precisa instalar MySQL.
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:h2:file:./data/degrau-dev;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    username: sa
+    password:
+app:
+  dados-demo: true
+
+---
+# Perfil de produção: MySQL. Todas as variáveis abaixo são obrigatórias no servidor.
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USUARIO}
+    password: ${DB_SENHA}
+    hikari:
+      maximum-pool-size: 10
+app:
+  jwt:
+    segredo: ${JWT_SEGREDO}

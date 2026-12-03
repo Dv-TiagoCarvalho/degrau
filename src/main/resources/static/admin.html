@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administração | Degrau</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="topo"></div>
+<main>
+  <div class="container">
+    <div class="painel-topo">
+      <div>
+        <h1 id="saudacao">Administração</h1>
+        <p>Números da plataforma, moderação, vagas, importador e empresas.</p>
+      </div>
+      <a class="botao botao-primario" href="#curada" id="atalho-curada">Adicionar vaga</a>
+    </div>
+    <div class="abas" role="tablist" aria-label="Seções do painel">
+      <button class="aba" type="button" role="tab" id="aba-resumo" data-aba="resumo" aria-controls="painel-resumo" aria-selected="true">Resumo</button>
+      <button class="aba" type="button" role="tab" id="aba-vagas" data-aba="vagas" aria-controls="painel-vagas" aria-selected="false">Vagas</button>
+      <button class="aba" type="button" role="tab" id="aba-curada" data-aba="curada" aria-controls="painel-curada" aria-selected="false">Adicionar vaga</button>
+      <button class="aba" type="button" role="tab" id="aba-importador" data-aba="importador" aria-controls="painel-importador" aria-selected="false">Importador</button>
+      <button class="aba" type="button" role="tab" id="aba-empresas" data-aba="empresas" aria-controls="painel-empresas" aria-selected="false">Empresas</button>
+      <button class="aba" type="button" role="tab" id="aba-pagamentos" data-aba="pagamentos" aria-controls="painel-pagamentos" aria-selected="false">Pagamentos</button>
+      <button class="aba" type="button" role="tab" id="aba-conta" data-aba="conta" aria-controls="painel-conta" aria-selected="false">Conta</button>
+    </div>
+    <section class="painel-conteudo" role="tabpanel" id="painel-resumo" aria-labelledby="aba-resumo"></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-vagas" aria-labelledby="aba-vagas" hidden></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-curada" aria-labelledby="aba-curada" hidden></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-importador" aria-labelledby="aba-importador" hidden></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-empresas" aria-labelledby="aba-empresas" hidden></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-pagamentos" aria-labelledby="aba-pagamentos" hidden></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-conta" aria-labelledby="aba-conta" hidden></section>
+  </div>
+</main>
+<div id="rodape"></div>
+<script type="module" src="/js/paginas/admin.js"></script>
+</body>
+</html>

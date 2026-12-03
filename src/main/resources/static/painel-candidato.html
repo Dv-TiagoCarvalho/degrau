@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu painel | Degrau</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="topo"></div>
+<main>
+  <div class="container">
+    <div class="painel-topo">
+      <div>
+        <h1 id="saudacao">Olá!</h1>
+        <p>Acompanhe suas candidaturas e mantenha seu perfil em dia.</p>
+      </div>
+      <a class="botao botao-primario" href="/vagas">Buscar vagas</a>
+    </div>
+    <div class="abas" role="tablist" aria-label="Seções do painel">
+      <button class="aba" type="button" role="tab" id="aba-candidaturas" data-aba="candidaturas" aria-controls="painel-candidaturas" aria-selected="true">Candidaturas</button>
+      <button class="aba" type="button" role="tab" id="aba-perfil" data-aba="perfil" aria-controls="painel-perfil" aria-selected="false">Perfil</button>
+      <button class="aba" type="button" role="tab" id="aba-conta" data-aba="conta" aria-controls="painel-conta" aria-selected="false">Conta</button>
+    </div>
+    <section class="painel-conteudo" role="tabpanel" id="painel-candidaturas" aria-labelledby="aba-candidaturas"></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-perfil" aria-labelledby="aba-perfil" hidden></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-conta" aria-labelledby="aba-conta" hidden></section>
+  </div>
+</main>
+<div id="rodape"></div>
+<script type="module" src="/js/paginas/painel-candidato.js"></script>
+</body>
+</html>

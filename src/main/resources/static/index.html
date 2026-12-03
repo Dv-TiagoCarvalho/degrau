@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Degrau — vagas de estágio, trainee e júnior</title>
+<!--SEO-->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="topo"></div>
+<main id="inicio">
+
+  <div class="container">
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="hero-texto">
+        <span class="pilula">Estágio · Trainee · Júnior · Jovem Aprendiz</span>
+        <h1 id="titulo-hero">Seu primeiro degrau na carreira começa aqui.</h1>
+        <p class="hero-sub">Vagas de início de carreira reunidas em um só lugar. Filtre por área, nível e modelo de trabalho e candidate-se em um clique com o seu perfil.</p>
+        <form class="busca" role="search" action="/vagas" method="get">
+          <div class="busca-campo">
+            <label for="busca-q">O que você procura?</label>
+            <input id="busca-q" name="q" type="search" placeholder="Cargo ou tecnologia" autocomplete="off">
+          </div>
+          <div class="busca-campo">
+            <label for="busca-area">Área</label>
+            <select id="busca-area" name="area"><option value="">Todas as áreas</option></select>
+          </div>
+          <button class="botao botao-primario" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Buscar vagas</button>
+        </form>
+        <div class="atalhos">
+          <span>Buscas rápidas:</span>
+          <a class="chip" href="/vagas?area=TECNOLOGIA&amp;nivel=ESTAGIO">Estágio em TI</a>
+          <a class="chip" href="/vagas?nivel=JUNIOR&amp;modelo=REMOTO">Júnior remoto</a>
+          <a class="chip" href="/vagas?nivel=TRAINEE">Trainee</a>
+          <a class="chip" href="/vagas?area=DADOS">Dados e IA</a>
+        </div>
+        <ul class="vantagens">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Grátis para candidatos</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Só vagas de início de carreira</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Candidatura em 1 clique</li>
+        </ul>
+      </div>
+
+      <div class="escada">
+        <div class="degraus" aria-hidden="true">
+          <div class="degrau"><small>01</small><strong>Aprendiz</strong></div>
+          <div class="degrau"><small>02</small><strong>Estágio</strong></div>
+          <div class="degrau"><small>03</small><strong>Trainee</strong></div>
+          <div class="degrau"><small>04</small><strong>Júnior</strong></div>
+        </div>
+        <div class="cartao-flutuante" id="vaga-hero">
+          <article class="cartao cartao-vaga">
+            <div class="cartao-vaga-topo">
+              <span class="logo-empresa" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              </span>
+              <span class="selo selo-azul">Para você</span>
+            </div>
+            <div>
+              <h3><a href="/vagas">Estágio, trainee ou júnior</a></h3>
+              <span class="empresa">Busque por área, nível e cidade</span>
+            </div>
+            <div class="cartao-vaga-rodape">
+              <span class="salario">Grátis para candidatos</span>
+              <span class="ver-vaga">Ver vagas</span>
+            </div>
+          </article>
+        </div>
+        <div class="aviso-flutuante" aria-hidden="true">
+          <span class="icone-redondo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+          <span><strong>Candidatura enviada</strong><span>Etapa atual: em análise</span></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="secao secao-branca" aria-labelledby="titulo-areas">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <div>
+          <span class="sobretitulo">Explore por área</span>
+          <h2 class="titulo-secao" id="titulo-areas">Comece pela área que tem a sua cara.</h2>
+        </div>
+        <a class="botao-link" href="/vagas">Ver todas as vagas<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+      <div class="grade-areas" id="areas"></div>
+      <p class="nota" style="margin-top:20px">E mais: Saúde, Educação, Recursos Humanos, Jurídico, Logística, Atendimento e Produto. <a href="/vagas">Ver todas as áreas</a></p>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-destaques">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <div>
+          <span class="sobretitulo" id="sobretitulo-destaques">Em destaque</span>
+          <h2 class="titulo-secao" id="titulo-destaques">Vagas abertas agora</h2>
+        </div>
+        <a class="botao-link" href="/vagas">Ver todas<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+      <div class="grade-vagas" id="destaques" aria-live="polite">
+        <div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao-branca" id="como-funciona" aria-labelledby="titulo-como">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <div>
+          <span class="sobretitulo">Como funciona</span>
+          <h2 class="titulo-secao" id="titulo-como">Simples para quem procura. Simples para quem contrata.</h2>
+        </div>
+      </div>
+      <div class="duas-colunas">
+        <div class="bloco-passos claro">
+          <h3>Para quem busca vaga</h3>
+          <ol class="passos">
+            <li><span class="numero">1</span><div><strong>Crie seu perfil grátis</strong><p>Conte sua formação e suas habilidades e deixe seus links de LinkedIn, GitHub ou portfólio.</p></div></li>
+            <li><span class="numero">2</span><div><strong>Envie seu currículo em PDF</strong><p>Ele fica salvo no seu perfil e vai junto em todas as candidaturas.</p></div></li>
+            <li><span class="numero">3</span><div><strong>Candidate-se e acompanhe</strong><p>Veja cada etapa: enviada, em análise, entrevista e resultado. A cada mudança você recebe um e-mail.</p></div></li>
+          </ol>
+          <a class="botao botao-primario" href="/cadastro.html">Criar meu perfil grátis</a>
+        </div>
+        <div class="bloco-passos escuro">
+          <h3>Para empresas</h3>
+          <ol class="passos">
+            <li><span class="numero">1</span><div><strong>Cadastre sua empresa</strong><p>Só o nome da empresa, o responsável, um e-mail e uma senha.</p></div></li>
+            <li><span class="numero">2</span><div><strong>Publique vagas de graça</strong><p>Descreva a vaga, o nível, o modelo de trabalho e a faixa salarial. Sem limite de vagas.</p></div></li>
+            <li><span class="numero">3</span><div><strong>Receba candidatos no painel</strong><p>Veja perfis completos, baixe currículos e mude a etapa de cada candidato com um clique.</p></div></li>
+          </ol>
+          <a class="botao botao-branco" href="/cadastro.html?tipo=empresa">Publicar minha primeira vaga</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="empresas" aria-labelledby="titulo-planos">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <div>
+          <span class="sobretitulo">Planos para empresas</span>
+          <h2 class="titulo-secao" id="titulo-planos">Publique de graça. Pague só quando quiser mais alcance.</h2>
+          <p class="texto-secao">Toda vaga aparece na busca sem custo. O destaque coloca a sua no topo da busca e da página inicial, com selo próprio.</p>
+        </div>
+      </div>
+      <div class="grade-planos" id="planos"></div>
+      <p class="nota" style="margin-top:20px">Pagamento seguro pelo Mercado Pago, por Pix ou cartão. O destaque começa assim que o pagamento é aprovado.</p>
+    </div>
+  </section>
+
+  <section class="secao secao-branca" aria-labelledby="titulo-faq">
+    <div class="container container-estreito">
+      <h2 class="titulo-secao" id="titulo-faq" style="margin-bottom:24px">Perguntas frequentes</h2>
+      <div class="faq">
+        <details open>
+          <summary>Preciso pagar para me candidatar?</summary>
+          <p>Não. Para candidatos o Degrau é sempre gratuito: perfil, currículo e quantas candidaturas você quiser.</p>
+        </details>
+        <details>
+          <summary>Que tipo de vaga aparece aqui?</summary>
+          <p>Só oportunidades de início de carreira: jovem aprendiz, estágio, trainee e júnior, em várias áreas.</p>
+        </details>
+        <details>
+          <summary>Como sei se a empresa é confiável?</summary>
+          <p>Empresas conferidas pela equipe do Degrau exibem um selo de verificada ao lado do nome.</p>
+        </details>
+        <details>
+          <summary>Meus dados ficam protegidos?</summary>
+          <p>Sim. Seguimos a LGPD: no seu painel você baixa uma cópia dos seus dados ou exclui a conta quando quiser.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="chamada" aria-labelledby="titulo-chamada">
+    <div class="container">
+      <div style="flex:1 1 420px;min-width:0">
+        <h2 id="titulo-chamada">Seu próximo degrau está a um clique.</h2>
+        <p>Crie seu perfil em poucos minutos e comece a se candidatar hoje.</p>
+      </div>
+      <div class="botoes">
+        <a class="botao botao-branco botao-grande" href="/cadastro.html">Criar perfil grátis</a>
+        <a class="botao botao-contorno-branco botao-grande" href="/cadastro.html?tipo=empresa">Sou empresa</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!--BUSCAS-->
+<div id="rodape"></div>
+<script type="module" src="/js/paginas/inicio.js"></script>
+</body>
+</html>

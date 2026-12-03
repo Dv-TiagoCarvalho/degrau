@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscar vagas de estágio, trainee e júnior | Degrau</title>
+<!--SEO-->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="topo"></div>
+<main>
+  <div class="container">
+    <div class="painel-topo" style="padding-bottom:0">
+      <div>
+        <h1>Vagas para quem está começando</h1>
+        <p id="resumo-busca">Estágio, trainee, júnior e jovem aprendiz.</p>
+      </div>
+    </div>
+    <div class="pagina-busca">
+      <form class="filtros cartao" id="filtros" role="search" aria-label="Filtros de vagas">
+        <div class="campo"><label for="f-q">Palavra-chave</label><input id="f-q" name="q" type="search" placeholder="Cargo, tecnologia ou empresa"></div>
+        <details class="mais-filtros" id="mais-filtros" open>
+          <summary>Filtros <span id="filtros-ativos" class="nota" style="margin-left:6px"></span></summary>
+          <div>
+            <div class="campo"><label for="f-area">Área</label><select id="f-area" name="area"></select></div>
+            <div class="campo"><label for="f-nivel">Nível</label><select id="f-nivel" name="nivel"></select></div>
+            <div class="campo"><label for="f-modelo">Modelo de trabalho</label><select id="f-modelo" name="modelo"></select></div>
+            <div class="campo"><label for="f-contrato">Contrato</label><select id="f-contrato" name="contrato"></select></div>
+            <div class="campo"><label for="f-estado">Estado</label><select id="f-estado" name="estado"></select></div>
+            <div class="campo"><label for="f-cidade">Cidade</label><input id="f-cidade" name="cidade" type="text" placeholder="Ex.: Belo Horizonte"></div>
+          </div>
+        </details>
+        <button class="botao botao-primario botao-bloco" type="submit">Filtrar vagas</button>
+        <button class="botao botao-secundario botao-bloco" type="button" id="limpar">Limpar filtros</button>
+      </form>
+      <section class="resultados" aria-labelledby="titulo-resultados">
+        <div class="barra-resultados"><h2 class="sr-only" id="titulo-resultados">Resultados</h2><span id="contagem" aria-live="polite">Carregando vagas...</span></div>
+        <div class="lista-vagas" id="lista"><div class="esqueleto" style="min-height:140px"></div><div class="esqueleto" style="min-height:140px"></div><div class="esqueleto" style="min-height:140px"></div></div>
+        <nav class="paginacao" id="paginacao" aria-label="Páginas"></nav>
+      </section>
+    </div>
+  </div>
+</main>
+<!--BUSCAS-->
+<div id="rodape"></div>
+<script type="module" src="/js/paginas/vagas.js"></script>
+</body>
+</html>

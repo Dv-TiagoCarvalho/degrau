@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova senha | Degrau</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="topo"></div>
+<main class="acesso">
+  <div class="cartao">
+    <div><h1>Criar nova senha</h1></div>
+    <form class="formulario" id="form-redefinir" novalidate>
+      <div class="alerta alerta-erro" data-alerta hidden></div>
+      <div class="campo"><label for="senha">Nova senha</label><input id="senha" name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><span class="ajuda">Pelo menos 8 caracteres.</span></div>
+      <div class="campo"><label for="confirmacao">Repita a nova senha</label><input id="confirmacao" name="confirmacao" type="password" autocomplete="new-password" required></div>
+      <button class="botao botao-primario botao-grande botao-bloco" type="submit">Salvar nova senha</button>
+    </form>
+  </div>
+</main>
+<div id="rodape"></div>
+<script type="module" src="/js/paginas/redefinir-senha.js"></script>
+</body>
+</html>

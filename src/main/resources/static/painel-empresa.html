@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da empresa | Degrau</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="topo"></div>
+<main>
+  <div class="container">
+    <div class="painel-topo">
+      <div>
+        <h1 id="saudacao">Painel da empresa</h1>
+        <p>Publique vagas, acompanhe candidatos e destaque suas vagas.</p>
+      </div>
+      <a class="botao botao-primario" href="#nova" id="atalho-nova">Publicar nova vaga</a>
+    </div>
+    <div class="abas" role="tablist" aria-label="Seções do painel">
+      <button class="aba" type="button" role="tab" id="aba-vagas" data-aba="vagas" aria-controls="painel-vagas" aria-selected="true">Vagas</button>
+      <button class="aba" type="button" role="tab" id="aba-nova" data-aba="nova" aria-controls="painel-nova" aria-selected="false">Nova vaga</button>
+      <button class="aba" type="button" role="tab" id="aba-candidatos" data-aba="candidatos" aria-controls="painel-candidatos" aria-selected="false">Candidatos</button>
+      <button class="aba" type="button" role="tab" id="aba-perfil" data-aba="perfil" aria-controls="painel-perfil" aria-selected="false">Empresa</button>
+      <button class="aba" type="button" role="tab" id="aba-pagamentos" data-aba="pagamentos" aria-controls="painel-pagamentos" aria-selected="false">Pagamentos</button>
+      <button class="aba" type="button" role="tab" id="aba-conta" data-aba="conta" aria-controls="painel-conta" aria-selected="false">Conta</button>
+    </div>
+    <section class="painel-conteudo" role="tabpanel" id="painel-vagas" aria-labelledby="aba-vagas"></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-nova" aria-labelledby="aba-nova" hidden></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-candidatos" aria-labelledby="aba-candidatos" hidden></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-perfil" aria-labelledby="aba-perfil" hidden></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-pagamentos" aria-labelledby="aba-pagamentos" hidden></section>
+    <section class="painel-conteudo" role="tabpanel" id="painel-conta" aria-labelledby="aba-conta" hidden></section>
+  </div>
+</main>
+<div id="rodape"></div>
+<script type="module" src="/js/paginas/painel-empresa.js"></script>
+</body>
+</html>

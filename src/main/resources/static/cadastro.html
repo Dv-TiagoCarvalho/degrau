@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criar conta | Degrau</title>
+<meta name="description" content="Crie sua conta grátis no Degrau como candidato ou empresa.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="topo"></div>
+<main class="acesso">
+  <div class="cartao">
+    <div>
+      <h1 id="titulo-cadastro">Crie sua conta grátis</h1>
+      <p class="texto-secao" style="font-size:15px;margin-top:6px" id="sub-cadastro">Monte seu perfil e candidate-se em um clique.</p>
+    </div>
+    <div class="alternar" role="group" aria-label="Tipo de conta">
+      <button type="button" data-tipo="candidato" aria-pressed="true">Quero uma vaga</button>
+      <button type="button" data-tipo="empresa" aria-pressed="false">Sou empresa</button>
+    </div>
+    <form class="formulario" id="form-cadastro" novalidate>
+      <div class="alerta alerta-erro" data-alerta hidden></div>
+      <div class="campo" data-so="empresa" hidden><label for="empresa">Nome da empresa</label><input id="empresa" name="empresa" type="text" autocomplete="organization" maxlength="120"></div>
+      <div class="campo"><label for="nome" id="rotulo-nome">Seu nome completo</label><input id="nome" name="nome" type="text" autocomplete="name" maxlength="120" required></div>
+      <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+      <div class="campo"><label for="senha">Senha</label><input id="senha" name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><span class="ajuda">Pelo menos 8 caracteres.</span></div>
+      <label class="marcar"><input type="checkbox" name="aceitouTermos" required><span>Li e aceito os <a href="/termos" target="_blank">Termos de Uso</a> e a <a href="/privacidade" target="_blank">Política de Privacidade</a>.</span></label>
+      <button class="botao botao-primario botao-grande botao-bloco" type="submit" id="botao-cadastro">Criar conta</button>
+    </form>
+    <p style="font-size:15px;color:var(--suave)">Já tem conta? <a href="/entrar.html">Entrar</a></p>
+  </div>
+</main>
+<div id="rodape"></div>
+<script type="module" src="/js/paginas/cadastro.js"></script>
+</body>
+</html>
